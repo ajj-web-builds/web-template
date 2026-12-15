@@ -22,3 +22,5 @@ Nori (PM/QA) writes the spec and opens a Build order issue. Claude Code (@claude
 
 ## CI checks (required on main)
 quality (lint, typecheck, unit tests, build), e2e (Playwright), lighthouse (performance, accessibility and best-practices of 90 or more), audit (npm audit, high), secrets (gitleaks). CodeQL runs on public repos.
+
+See docs/RUNBOOK.md for deploy, rollback and upkeep.
