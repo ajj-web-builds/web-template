@@ -36,3 +36,12 @@ GitHub secret for the build agents: `CLAUDE_CODE_OAUTH_TOKEN` (Claude Code workf
 
 ## Incident response
 1. Roll back (above). 2. Open a Bug issue with severity. 3. Fix forward with a failing test first. 4. Record cause and prevention in docs/DECISIONS.md.
+
+## Plan limits (GitHub Free organization)
+- Branch protection and rulesets are not available on private repos on the free plan, so GitHub does not enforce the main-branch rules. They are enforced by process: builders never push to main (AGENTS.md), Nori merges only after CI is green and the review checklist passes, and Anthony approves go-live. Upgrading the organization to GitHub Team turns on real enforcement: require checks quality, e2e, lighthouse, audit, secrets plus 1 approving review, no force pushes or deletions.
+- Secret scanning, push protection and CodeQL on private repos need GitHub Advanced Security. The CI "secrets" job (gitleaks) covers secrets, and codeql.yml runs only on public repos.
+
+## Build agents
+- **Claude Code:** comment "@claude <task>" on an issue or PR. Needs secret CLAUDE_CODE_OAUTH_TOKEN and the Claude GitHub app.
+- **Codex:** "@codex review" works on PRs once the repo is connected. For "@codex <task>" in issues and PRs, create a Codex cloud environment for the repo at chatgpt.com/codex (setup script: npm ci). Codex reads AGENTS.md.
+- **Vercel:** install the Vercel GitHub app on the organization and import the repo to get preview URLs.
